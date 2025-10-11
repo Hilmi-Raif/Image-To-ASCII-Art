@@ -161,14 +161,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const setupColorPicker = (picker, text, presets) => {
-        const update = (color) => {
-            picker.value = color;
-            text.value = color;
-            presets.forEach(p => p.classList.toggle('active', p.dataset.color.toLowerCase() === color.toLowerCase()));
+        const update = (newColor, fromPicker = false) => {
+            const currentColor = picker.value;
+            if (!fromPicker && newColor.toLowerCase() === currentColor.toLowerCase()) {
+                return;
+            }
+            picker.value = newColor;
+            text.value = newColor;
+            presets.forEach(p => p.classList.toggle('active', p.dataset.color.toLowerCase() === newColor.toLowerCase()));
             debouncedProcess();
         };
-        picker.addEventListener('input', () => (text.value = picker.value, update(picker.value)));
-        text.addEventListener('blur', () => (/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(text.value) ? update(text.value) : (showMessage('Invalid hex color.', 'error'), text.value = picker.value)));
+        picker.addEventListener('input', () => update(picker.value, true));
+        text.addEventListener('blur', () => {
+            if (/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(text.value)) update(text.value);
+            else (showMessage('Invalid hex color.', 'error'), text.value = picker.value);
+        });
         presets.forEach(p => p.addEventListener('click', () => update(p.dataset.color)));
     };
 
