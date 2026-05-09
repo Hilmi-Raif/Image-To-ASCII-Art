@@ -1,5 +1,5 @@
 
-# ImageToASCIIArt
+# Image-To-ASCII-Art
 
 <div align="center">
 <img
@@ -8,11 +8,11 @@ style="max-height: 500px; height: auto; width: auto;"
 />
 </div>
 
-ImageToASCIIArt is a client-side image to ASCII art converter built with Go and WebAssembly. Transform your images into text art directly in your browser, with complete privacy.
+Image-To-ASCII-Art is a client-side image to ASCII art converter built with Go and WebAssembly. Transform your images into text art directly in your browser, with complete privacy.
 
 ## Live Demo
 
-**[https://scrkiddie.github.io/ImageToASCIIArt/](https://scrkiddie.github.io/ImageToASCIIArt/)**
+**[https://hilmi-raif.github.io/Image-To-ASCII-Art/](https://hilmi-raif.github.io/Image-To-ASCII-Art/)**
 
 ## Features
 
@@ -38,7 +38,7 @@ Follow these steps to run or modify the project locally.
 1. Clone the repository and navigate into the project directory.
 
     ```bash
-    git clone https://github.com/ScrKiddie/ImageToASCIIArt.git && cd ImageToASCIIArt
+    git clone https://github.com/Hilmi-Raif/Image-To-ASCII-Art.git && cd Image-To-ASCII-Art
     ```
 
 2. Compile the Go code into a WebAssembly module and place it directly into the `web` directory.

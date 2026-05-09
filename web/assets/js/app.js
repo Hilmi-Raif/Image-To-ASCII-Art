@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const DOM = {
         imageInput: $('image'), fileLabel: $('file-label'), fileInfo: $('file-info'),
         progressBar: $('progress-bar'), progressFill: $('progress-fill'),
-        controlsContainer: $('controls-container'), colorControlsContainer: $('color-controls-container'),
+        controlsContainer: $('controls-container'), colorControlsContainer: $('color-controls-container'), exportControlsContainer: $('export-controls-container'),
         resultContent: $('result-content'), loadingOverlay: $('loading-overlay'), themeToggle: $('theme-toggle'),
         bgColorPicker: $('background-color'), bgColorText: $('background-color-text'),
         bgPresetColors: document.querySelectorAll('#bg-preset-colors .preset-color'),
@@ -37,13 +37,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const showMessage = (message, type = 'info', duration = 5000) => {
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
-        toast.innerHTML = `<strong>${type.charAt(0).toUpperCase() + type.slice(1)}:</strong> ${message}`;
-        $('toast-container').appendChild(toast);
-        setTimeout(() => toast.classList.add('show'), 100);
-        setTimeout(() => {
+        
+        const content = document.createElement('div');
+        content.innerHTML = `<strong>${type.charAt(0).toUpperCase() + type.slice(1)}:</strong> ${message}`;
+        
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'toast-close';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.onclick = () => {
             toast.classList.remove('show');
-            toast.addEventListener('transitionend', () => toast.remove());
-        }, duration);
+            setTimeout(() => toast.remove(), 300);
+        };
+
+        toast.appendChild(content);
+        toast.appendChild(closeBtn);
+        
+        $('toast-container').appendChild(toast);
+        
+        toast.offsetHeight;
+        toast.classList.add('show');
+        
+        if (duration > 0) {
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.remove('show');
+                    setTimeout(() => { if (toast.parentElement) toast.remove(); }, 300);
+                }
+            }, duration);
+        }
     };
 
     const processAndDisplay = async () => {
@@ -143,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.onload = (e) => {
                 originalImageData = new Uint8Array(e.target.result);
                 DOM.fileLabel.textContent = 'Change Image';
-                [DOM.controlsContainer, DOM.colorControlsContainer].forEach(c => c.classList.add('active'));
+                [DOM.controlsContainer, DOM.colorControlsContainer, DOM.exportControlsContainer].forEach(c => c.classList.add('active'));
 
                 const suggestedWidth = Math.min(Math.max(Math.round(100 * (img.width / img.height)), 50), 200);
                 DOM.sliders.width.value = suggestedWidth;

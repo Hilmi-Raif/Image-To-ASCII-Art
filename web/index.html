@@ -22,31 +22,32 @@
 </head>
 <body>
 
-<h2 style="text-align: center;">Image To ASCII Art Converter</h2>
+<header class="app-header">
+    <h2>Image-To-ASCII-Art</h2>
+    <div class="header-actions">
+        <div class="theme-switch-wrapper">
+            <span>Light</span>
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" title="Toggle dark mode"/>
+                <span class="slider"></span>
+            </label>
+            <span>Dark</span>
+        </div>
+        <a href="https://github.com/ScrKiddie/ImageToASCIIArt" target="_blank" rel="noopener noreferrer" class="github-btn" title="View Source on GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            GitHub
+        </a>
+    </div>
+</header>
 
-<div class="theme-switch-wrapper">
-    <span>Light</span>
-    <label class="theme-switch" for="theme-toggle">
-        <input type="checkbox" id="theme-toggle" title="Toggle dark mode"/>
-        <span class="slider round"></span>
-    </label>
-    <span>Dark</span>
-</div>
-
-<p class="promo-link">
-    <a href="https://github.com/ScrKiddie/ImageToASCIIArt" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
-        ImageToASCIIArt by ScrKiddie
-    </a>
-</p>
-
-<div class="container">
-    <div class="controls-column">
+<main class="app-main">
+    <div class="layout-grid">
+    <div class="sidebar-left">
         <div class="panel">
-            <h5 style="font-weight: bold; font-size: 1.1em; margin-bottom: 10px">1. Choose an image</h5>
-            <div class="file-input-wrapper" style="margin-top: 10px;">
+            <h5>1. Source</h5>
+            <div class="file-input-wrapper" style="margin-top: 15px;">
                 <input type="file" id="image" name="image" accept="image/png, image/jpeg" class="file-input" required>
-                <label for="image" class="file-input-label" id="file-label">Choose Image File</label>
+                <label for="image" class="file-input-label" id="file-label">Select Image</label>
             </div>
             <div class="file-info" id="file-info"></div>
             <div class="progress-bar" id="progress-bar" style="display: none;">
@@ -55,51 +56,60 @@
         </div>
 
         <div id="controls-container" class="controls-container panel">
-            <h5 style="font-weight: bold; font-size: 1.1em; margin-bottom: 10px">2. Image Adjustments</h5>
+            <h5>2. Parameters</h5>
 
-            <div class="form-group">
-                <label for="width">ASCII Width: <span id="width-value">150</span></label>
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="width">Width: <span id="width-value">150</span></label>
                 <input type="range" id="width" name="width" min="20" max="250" value="150" step="1">
-                <small>Recommended: 80-200 characters</small>
+                <small>Recommended: 80-200</small>
             </div>
             <div class="form-group">
                 <label for="brightness">Brightness: <span id="brightness-value">0</span></label>
                 <input type="range" id="brightness" name="brightness" min="-100" max="100" value="0" step="1">
-                <small>Range: -100 (dark) to +100 (bright)</small>
             </div>
             <div class="form-group">
                 <label for="contrast">Contrast: <span id="contrast-value">0</span></label>
                 <input type="range" id="contrast" name="contrast" min="-100" max="100" value="0" step="1">
-                <small>Range: -100 (low) to +100 (high)</small>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-                <label for="sharpen">Sharpening: <span id="sharpen-value">0.0</span></label>
+                <label for="sharpen">Sharpen: <span id="sharpen-value">0.0</span></label>
                 <input type="range" id="sharpen" name="sharpen" min="0" max="5" value="0" step="0.1">
-                <small>Range: 0 (none) to 5 (strong)</small>
             </div>
         </div>
     </div>
 
-    <div class="result-column">
+    <div class="main-content">
         <div class="result-container panel" id="result-container">
             <div class="loading-overlay" id="loading-overlay">
                 <div class="spinner"></div>
             </div>
-            <div id="result-content" style="color: var(--subtle-text-color); text-align: center;">
-                <div style="padding: 12px; border-radius: 6px; background-color: var(--info-box-bg);">
+            <div id="result-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" viewBox="0 0 16 16" style="color: var(--subtle-text); opacity: 0.3; margin-bottom: 24px;">
+                    <path d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707v5.586l-2.73-2.73a1 1 0 0 0-1.52.127l-1.889 2.644-1.769-1.062a1 1 0 0 0-1.222.15L2 12.292V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2l-3-3zm-1.498 4a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0z"/>
+                    <path d="M10.564 8.27 14 11.708V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-.293l3.578-3.577 2.56 1.536 2.426-3.395z"/>
+                </svg>
+                <div style="color: var(--subtle-text); text-align: center;">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 1.2em; text-transform: uppercase; letter-spacing: 0.05em;">No Image Selected</div>
+                    <div style="font-size: 0.95em; opacity: 0.8;">Upload an image from the source panel to begin</div>
                 </div>
             </div>
-            <div class="download-buttons" id="download-buttons">
+        </div>
+
+        <div id="export-controls-container" class="controls-container panel">
+            <h5>4. Export</h5>
+            <div class="download-buttons" id="download-buttons" style="margin-top: 15px;">
                 <button id="download-svg-btn">Download SVG</button>
                 <button id="download-png-btn">Download PNG</button>
                 <button id="download-jpg-btn">Download JPG</button>
             </div>
         </div>
+    </div>
 
+    <div class="sidebar-right">
         <div id="color-controls-container" class="controls-container panel">
-            <h5 style="font-weight: bold; font-size: 1.1em; margin-bottom: 10px">3. Color Settings</h5>
-            <div class="form-group">
-                <label for="background-color">Background Color:</label>
+            <h5>3. Colors</h5>
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="background-color">Background:</label>
                 <div style="margin-bottom: 10px"></div>
                 <div class="color-picker-group">
                     <div class="color-picker-wrapper">
@@ -109,22 +119,21 @@
                 </div>
                 <div class="preset-colors" id="bg-preset-colors">
                     <div class="preset-color active" style="background-color: #000000" data-color="#000000" title="Black"></div>
-                    <div class="preset-color" style="background-color: #ffffff; border: 1px solid #ccc;" data-color="#ffffff" title="White"></div>
+                    <div class="preset-color" style="background-color: #ffffff" data-color="#ffffff" title="White"></div>
                     <div class="preset-color" style="background-color: #1a1a1a" data-color="#1a1a1a" title="Dark Gray"></div>
                     <div class="preset-color" style="background-color: #2d3748" data-color="#2d3748" title="Slate"></div>
                     <div class="preset-color" style="background-color: #1e3a8a" data-color="#1e3a8a" title="Navy Blue"></div>
                     <div class="preset-color" style="background-color: #7c2d12" data-color="#7c2d12" title="Brown"></div>
                     <div class="preset-color" style="background-color: #14532d" data-color="#14532d" title="Dark Green"></div>
                 </div>
-                <small>Choose background color for ASCII art</small>
             </div>
 
             <div class="transparency-section" id="transparency-section">
                 <div class="transparency-info">
-                    <strong>Transparency Handling (PNG only):</strong> Choose a color to replace transparent areas.
+                    <strong>PNG ALFA MATTE:</strong> Replacement color for transparent pixels.
                 </div>
                 <div class="form-group">
-                    <label for="transparency-color">Transparency Color:</label>
+                    <label for="transparency-color">Matte Color:</label>
                     <div style="margin-bottom: 10px"></div>
                     <div class="color-picker-group">
                         <div class="color-picker-wrapper">
@@ -134,24 +143,24 @@
                     </div>
                     <div class="preset-colors" id="transparency-preset-colors">
                         <div class="preset-color" style="background-color: #000000" data-color="#000000" title="Black"></div>
-                        <div class="preset-color active" style="background-color: #ffffff; border: 1px solid #ccc;" data-color="#ffffff" title="White"></div>
+                        <div class="preset-color active" style="background-color: #ffffff" data-color="#ffffff" title="White"></div>
                         <div class="preset-color" style="background-color: #ff0000" data-color="#ff0000" title="Red"></div>
                         <div class="preset-color" style="background-color: #00ff00" data-color="#00ff00" title="Green"></div>
                         <div class="preset-color" style="background-color: #0000ff" data-color="#0000ff" title="Blue"></div>
                         <div class="preset-color" style="background-color: #ffff00" data-color="#ffff00" title="Yellow"></div>
                         <div class="preset-color" style="background-color: #ff00ff" data-color="#ff00ff" title="Magenta"></div>
                     </div>
-                    <small>Choose color to represent transparent areas in PNG images</small>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label for="transparency-threshold">Transparency Threshold: <span id="transparency-threshold-value">1.00</span></label>
+                    <label for="transparency-threshold">Alpha Threshold: <span id="transparency-threshold-value">1.00</span></label>
                     <input type="range" id="transparency-threshold" name="transparency-threshold" min="0" max="1" step="0.01" value="1">
-                    <small>Higher values treat more semi-transparent pixels as fully transparent.</small>
                 </div>
             </div>
         </div>
+
     </div>
 </div>
+</main>
 
 <div id="toast-container"></div>
 
