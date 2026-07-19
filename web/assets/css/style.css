@@ -125,10 +125,28 @@ input:checked + .slider:before { transform: translateX(24px); background: var(--
 }
 
 .result-container {
+    --stage-grid-column: 24px;
+    --stage-grid-row: 24px;
     display: flex; flex-direction: column;
-    overflow: hidden;
+    align-items: center;
+    justify-content: center;
     flex: 1;
     min-height: 500px;
+    background:
+        radial-gradient(circle at center, oklch(100% 0 0 / 0.04), transparent 58%),
+        linear-gradient(oklch(50% 0.005 250 / 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(50% 0.005 250 / 0.08) 1px, transparent 1px);
+    background-position: 0 0;
+    background-size: 100% 100%, var(--stage-grid-column) var(--stage-grid-row), var(--stage-grid-column) var(--stage-grid-row);
+}
+
+html.dark-mode .result-container {
+    background:
+        radial-gradient(circle at center, oklch(100% 0 0 / 0.06), transparent 58%),
+        linear-gradient(oklch(72% 0.012 250 / 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(72% 0.012 250 / 0.18) 1px, transparent 1px);
+    background-position: 0 0;
+    background-size: 100% 100%, var(--stage-grid-column) var(--stage-grid-row), var(--stage-grid-column) var(--stage-grid-row);
 }
 
 #result-content {
@@ -136,10 +154,61 @@ input:checked + .slider:before { transform: translateX(24px); background: var(--
     align-items: center; justify-content: center; flex-grow: 1;
     overflow: hidden;
     min-height: 0;
+    position: relative;
+    z-index: 1;
+    transition: width 200ms ease-out, aspect-ratio 200ms ease-out;
+}
+
+.result-placeholder-icon {
+    color: var(--text);
+    margin-bottom: 24px;
+    opacity: 0.65;
+    position: relative;
+    z-index: 1;
+}
+
+.result-placeholder {
+    color: var(--subtle-text);
+    position: relative;
+    text-align: center;
+    z-index: 1;
+}
+
+.result-placeholder-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.result-placeholder-copy {
+    font-size: 0.95em;
+    opacity: 0.8;
+}
+
+#result-content.has-result {
+    --result-min-width: min(100%, 420px);
+    flex: 0 1 auto;
+    aspect-ratio: var(--result-aspect, 1);
+    width: min(100%, max(var(--result-min-width), var(--result-width, 100%)), calc(68vh * var(--result-aspect, 1)));
+    max-height: min(68vh, 720px);
 }
 
 .result-container img {
-    width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; margin: auto;
+    width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;
+}
+
+.result-image {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    transition: opacity 180ms ease-out;
+}
+
+.result-image-enter,
+.result-image-exit {
+    opacity: 0;
 }
 
 h2 { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
@@ -176,12 +245,12 @@ small { color: var(--subtle-text); font-size: 0.85em; }
 
 .loading-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--bg);
+    background: transparent;
     display: flex; align-items: center; justify-content: center;
     z-index: 10; opacity: 0; pointer-events: none;
 }
 
-.loading-overlay.active { opacity: 0.9; }
+.loading-overlay.active { opacity: 1; }
 
 .spinner {
     width: 32px; height: 32px; border: 2px solid var(--border);
@@ -206,7 +275,21 @@ small { color: var(--subtle-text); font-size: 0.85em; }
     cursor: not-allowed;
     opacity: 0.7;
 }
-.file-info { margin-top: 10px; font-size: 0.9em; color: var(--subtle-text);word-break: break-all; }
+.file-info {
+    color: var(--subtle-text);
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9em;
+    gap: 4px;
+    margin-top: 10px;
+    min-width: 0;
+}
+
+.file-name-line {
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+}
 
 .progress-bar {
     width: 100%; height: 4px; background: var(--border);
@@ -351,6 +434,12 @@ small { color: var(--subtle-text); font-size: 0.85em; }
     .header-actions { justify-content: center; width: 100%; gap: 16px; }
     .app-main { padding: 16px; justify-content: flex-start; }
     .panel { padding: 16px; }
+    .result-container { min-height: 360px; justify-content: center; }
+    #result-content.has-result {
+        --result-min-width: min(100%, 320px);
+        width: min(100%, max(var(--result-min-width), var(--result-width, 100%)), calc(58vh * var(--result-aspect, 1)));
+        max-height: 58vh;
+    }
 }
 
 @media (max-width: 480px) {

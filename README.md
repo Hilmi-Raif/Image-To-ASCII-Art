@@ -3,7 +3,7 @@
 
 <div align="center">
 <img
-src="https://github.com/user-attachments/assets/a7900037-8298-4240-96f9-d2d8c4de4b22"
+src="https://github.com/user-attachments/assets/e0aa4b6a-35aa-48c4-965e-68a9f5798d1a"
 style="max-height: 500px; height: auto; width: auto;"
 />
 </div>

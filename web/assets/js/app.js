@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     DOM.themeToggle.checked = document.documentElement.classList.contains('dark-mode');
     const setDownloadButtonsState = (disabled) => [DOM.downloadSvgBtn, DOM.downloadPngBtn, DOM.downloadJpgBtn].forEach(btn => btn.disabled = disabled);
+    window.createStageGrid(document.getElementById('result-container'));
+    const renderResultImage = window.createResultRenderer({ resultContent: DOM.resultContent });
     setDownloadButtonsState(true);
     DOM.imageInput.disabled = true;
     const formatFileSize = (bytes) => {
@@ -88,10 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const svgData = await window.processImageGo(originalImageData, ...Object.values(params));
                 if (!svgData) throw new Error('Generated SVG data is empty.');
 
-                if (lastSvgUrl) URL.revokeObjectURL(lastSvgUrl);
-                lastSvgUrl = URL.createObjectURL(new Blob([svgData], { type: 'image/svg+xml' }));
-
-                DOM.resultContent.innerHTML = `<img src="${lastSvgUrl}" alt="Generated ASCII SVG">`;
+                const nextSvgUrl = URL.createObjectURL(new Blob([svgData], { type: 'image/svg+xml' }));
+                await renderResultImage(nextSvgUrl);
+                lastSvgUrl = nextSvgUrl;
                 setDownloadButtonsState(false);
             } catch (error) {
                 console.error('Processing error:', error);
@@ -144,7 +145,20 @@ document.addEventListener('DOMContentLoaded', () => {
         DOM.fileLabel.textContent = 'Loading...';
         DOM.fileLabel.disabled = true;
         setDownloadButtonsState(true);
-        DOM.fileInfo.innerHTML = `<strong>File:</strong> ${file.name}<br><strong>Size:</strong> ${formatFileSize(file.size)}`;
+        DOM.fileInfo.replaceChildren();
+
+        const fileNameLine = document.createElement('span');
+        fileNameLine.className = 'file-name-line';
+        fileNameLine.innerHTML = '<strong>File:</strong> ';
+
+        const fileNameText = document.createElement('span');
+        fileNameText.title = file.name;
+        fileNameText.textContent = window.truncateMiddleFilename(file.name, 28);
+        fileNameLine.appendChild(fileNameText);
+
+        const fileSizeLine = document.createElement('span');
+        fileSizeLine.innerHTML = `<strong>Size:</strong> ${formatFileSize(file.size)}`;
+        DOM.fileInfo.append(fileNameLine, fileSizeLine);
 
         const isPng = file.type === 'image/png';
         DOM.transparencySection.classList.toggle('disabled', !isPng);
